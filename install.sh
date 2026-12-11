@@ -19,6 +19,7 @@ get JoelLewis/finance_skills jl
 get Jakeschincariol/founder-skill fo
 get blader/napkin nk
 get VoltAgent/awesome-design-md dm
+get Graphify-Labs/graphify gf
 
 cp -r "$T/cm/skills/caveman" "$T/adhd/skills/i-have-adhd" "$S/" 2>/dev/null
 cp -r "$T"/pt/skills/ponytail* "$S/" 2>/dev/null
@@ -28,6 +29,7 @@ cp -r "$T/asd/skills/anti-slop-design" "$T/vas/skills/web-design-guidelines" "$S
 cp -r "$T"/fs/plugins/vertical-plugins/equity-research/skills/* "$S/" 2>/dev/null
 cp -r "$T"/fo/skills/* "$S/" 2>/dev/null
 mkdir -p "$S/napkin"; cp "$T/nk/SKILL.md" "$S/napkin/" 2>/dev/null
+cp -r "$T/gf/skills/graphify" "$S/" 2>/dev/null
 
 # himself65: earnings-preview kollidiert mit Anthropic -> yf-earnings-preview
 for d in "$T"/h65/plugins/market-analysis/skills/*; do
@@ -54,7 +56,14 @@ for d in "$HERE"/skills/*/; do n=$(basename "$d"); mkdir -p "$S/$n"; cp -r "$d."
 rm -rf "$T"
 
 # --- Tools ---
-pip install -q "markitdown[all]" yfinance scipy || echo "pip install failed"
+pip install -q "markitdown[all]" yfinance scipy graphifyy || echo "pip install failed"
+
+# --- RTK (Rust Token Killer): kürzt Befehlsausgaben, Hook für Claude Code ---
+RTK_VERSION=$(git ls-remote --tags --refs https://github.com/rtk-ai/rtk.git 'v*' | awk -F/ '{print $3}' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+if [ -n "$RTK_VERSION" ]; then
+  curl -fsSL "https://raw.githubusercontent.com/rtk-ai/rtk/$RTK_VERSION/install.sh" | RTK_VERSION="$RTK_VERSION" sh || echo "rtk install failed"
+  PATH="$HOME/.local/bin:$PATH" rtk init -g --auto-patch </dev/null || echo "rtk init failed"
+fi
 
 # --- Einstellungen: Opus als Berater ---
 python3 - <<'PY' || echo "settings failed"

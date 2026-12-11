@@ -17,6 +17,7 @@ Auf dem eigenen Rechner einmal ausführen. In der Claude-Cloud ruft das Setup-Sk
 - **Dokumente:** markitdown (+ Programm `markitdown`)
 - **Finanzen:** Anthropic equity-research (9), himself65 market-analysis (11, mit `yfinance`), Joel Lewis wealth + core (41), finanzen-de
 - **Gründer:** founder-skill (11)
+- **Code:** graphify (Wissensgraph, + Programm `graphify`), RTK (kürzt Befehlsausgaben, Hook)
 - **Einstellung:** Opus als Berater (`advisorModel: opus`)
 
 ## Ändern
