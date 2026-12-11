@@ -65,6 +65,12 @@ if [ -n "$RTK_VERSION" ]; then
   PATH="$HOME/.local/bin:$PATH" rtk init -g --auto-patch </dev/null || echo "rtk init failed"
 fi
 
+# --- Plugins (kostenlos): Playwright-Browser ---
+if command -v claude >/dev/null 2>&1; then
+  claude plugin marketplace add anthropics/claude-plugins-official >/dev/null 2>&1
+  claude plugin install playwright@claude-plugins-official >/dev/null 2>&1 || echo "playwright plugin failed"
+fi
+
 # --- Einstellungen: Opus als Berater ---
 python3 - <<'PY' || echo "settings failed"
 import json, os
